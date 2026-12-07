@@ -27,6 +27,13 @@ import AdminProviders from './pages/admin/Providers';
 import AdminCustomers from './pages/admin/Customers';
 import Reports from './pages/admin/Reports';
 
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+
+function KeepSearchRedirect({ to }) {
+  const { search } = useLocation();
+  return <Navigate to={`${to}${search}`} replace />;
+}
+
 function RoleDashboard() {
   const { user } = useAuth();
   return { customer: <CustomerDashboard />, provider: <ProviderDashboard />, admin: <AdminDashboard /> }[user.role];
@@ -42,9 +49,13 @@ export default function App() {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/track/:trackingNumber" element={<PublicTrack />} />
 
+      {/* Agar koi direct /services khole toh /app/services par bhej de */}
+    <Route path="/services" element={<KeepSearchRedirect to="/app/services" />} />
+
       <Route path="/app" element={<ProtectedRoute><AppShell /></ProtectedRoute>}>
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<RoleDashboard />} />
+        {/* Yahan "/appservices" ko wapas "services" kar diya hai */}
         <Route path="services" element={only(['customer'], <Services />)} />
         <Route path="services/:id" element={only(['customer'], <ServiceDetails />)} />
         <Route path="book/:serviceId" element={only(['customer'], <Booking />)} />
