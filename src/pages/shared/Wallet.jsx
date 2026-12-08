@@ -53,7 +53,7 @@ export default function Wallet() {
       <div className="card overflow-hidden">
         {txs.loading ? <SkeletonRows /> : !txs.data?.data?.length ? <EmptyState title="No transactions yet" text="Top-ups, payments and refunds will be listed here." /> : txs.data.data.map((x) => (
           <div key={x._id} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0">
-            <span className={`grid h-9 w-9 place-items-center rounded-xl ${x.direction === 'credit' ? 'bg-accent/10 text-accent' : 'bg-soft text-brand'}`}>{x.direction === 'credit' ? <ArrowDownLeft size={18} /> : <ArrowUpRight size={18} />}</span>
+            <span className={`grid h-9 w-9 place-items-center rounded-xl ${x.direction === 'credit' ? 'bg-accent/10 text-accent' : 'bg-brand-soft text-brand'}`}>{x.direction === 'credit' ? <ArrowDownLeft size={18} /> : <ArrowUpRight size={18} />}</span>
             <div className="min-w-0 flex-1"><p className="truncate font-medium capitalize">{x.type.replace('_', ' ')}</p><p className="text-xs text-muted">{x.reference} · {fmtDate(x.createdAt, lang)}</p></div>
             <p className={`font-semibold tabular-nums ${x.direction === 'credit' ? 'text-accent' : ''}`}>{x.direction === 'credit' ? '+' : '−'}{pkr(x.amount)}</p>
           </div>))}

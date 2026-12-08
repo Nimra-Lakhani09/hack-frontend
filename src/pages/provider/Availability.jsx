@@ -45,7 +45,7 @@ export default function Availability() {
             <p className="label">Slots for {fmtDay(date, lang)}</p>
             {day.loading ? <Skeleton className="h-10" /> : slots.length === 0 ? <p className="text-sm text-muted">No slots yet for this day.</p> : (
               <div className="flex flex-wrap gap-2">{slots.map((s) => (
-                <span key={s.start} className="inline-flex items-center gap-2 rounded-xl bg-soft px-3 py-2 text-sm font-medium tabular-nums">{s.start}–{s.end}
+                <span key={s.start} className="inline-flex items-center gap-2 rounded-xl bg-brand-soft px-3 py-2 text-sm font-medium tabular-nums">{s.start}–{s.end}
                   <button aria-label="Remove slot" onClick={() => setSlots(slots.filter((x) => x.start !== s.start))}><Trash2 size={14} className="text-red-600" /></button></span>))}</div>)}
           </div>
           <button className="btn-primary" disabled={busy} onClick={save}>{t('common.save')}</button>

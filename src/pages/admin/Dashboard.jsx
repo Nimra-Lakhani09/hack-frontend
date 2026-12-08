@@ -58,7 +58,7 @@ export default function AdminDashboard() {
       <div className="mt-6 grid gap-4 lg:grid-cols-2">
         <div className="card overflow-hidden"><div className="flex justify-between border-b border-line px-4 py-3"><p className="font-display font-bold">Recent bookings</p><Link to="/app/bookings" className="text-sm font-semibold text-brand">{t('common.view')}</Link></div>
           {recent.loading ? <SkeletonRows rows={4} /> : !recent.data?.bookings?.length ? <EmptyState title="No bookings yet" /> : recent.data.bookings.map((b) => (
-            <Link key={b._id} to={`/app/bookings/${b._id}`} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0 hover:bg-soft">
+            <Link key={b._id} to={`/app/bookings/${b._id}`} className="flex items-center gap-3 border-b border-line px-4 py-3 last:border-0 hover:bg-brand-soft">
               <div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">{b.service?.name}</p><p className="text-xs text-muted">{b.trackingNumber} · {b.customer?.name}</p></div><StatusBadge status={b.status} /></Link>))}</div>
         <div className="card overflow-hidden"><div className="flex justify-between border-b border-line px-4 py-3"><p className="font-display font-bold">Recent transactions</p></div>
           {recent.loading ? <SkeletonRows rows={4} /> : !recent.data?.transactions?.length ? <EmptyState title="No transactions yet" /> : recent.data.transactions.map((x) => (

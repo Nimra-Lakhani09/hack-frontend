@@ -22,7 +22,7 @@ export default function Settings() {
     try { await api.patch('/auth/password', { currentPassword: v.currentPassword, newPassword: v.newPassword }); toast.success('Password changed'); pw.reset(); } catch (e) { toast.error(errMsg(e)); }
   };
   const Seg = ({ value, current, onClick, children }) => (
-    <button type="button" onClick={onClick} className={cn('rounded-xl border px-4 py-2 text-sm font-semibold', current === value ? 'border-brand bg-soft text-brand' : 'border-line bg-surface')}>{children}</button>);
+    <button type="button" onClick={onClick} className={cn('rounded-xl border px-4 py-2 text-sm font-semibold', current === value ? 'border-brand bg-brand-soft text-brand' : 'border-line bg-surface')}>{children}</button>);
 
   return (
     <>

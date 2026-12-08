@@ -34,13 +34,13 @@ export default function AIAssistant() {
       </button>
       {open && (
         <div className="card no-print fixed bottom-40 end-4 z-40 flex h-[26rem] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden lg:bottom-24">
-          <div className="border-b border-line bg-soft px-4 py-3">
+          <div className="border-b border-line bg-brand-soft px-4 py-3">
             <p className="font-display font-bold">{t('ai.title')}</p>
             <p className="text-xs text-muted">{source === 'faq' ? t('ai.faq') : source === 'ai' ? t('ai.live') : ''}</p>
           </div>
           <div className="flex-1 space-y-2 overflow-y-auto p-3">
             {msgs.map((m, i) => (
-              <div key={i} className={cn('max-w-[85%] rounded-2xl px-3 py-2 text-sm', m.from === 'me' ? 'ms-auto bg-brand text-white dark:text-navy' : 'bg-soft')}>{m.text}</div>
+              <div key={i} className={cn('max-w-[85%] rounded-2xl px-3 py-2 text-sm', m.from === 'me' ? 'ms-auto bg-brand text-white dark:text-navy' : 'bg-brand-soft')}>{m.text}</div>
             ))}
             {busy && <div className="skeleton h-8 w-24" />}
             <div ref={end} />

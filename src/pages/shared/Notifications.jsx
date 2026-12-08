@@ -19,7 +19,7 @@ export default function Notifications() {
       <PageHeader title={t('notif.title')} action={<button className="btn-ghost" disabled={!data?.unreadCount} onClick={() => run(() => api.patch('/notifications/read-all'))}><CheckCheck size={16} />{t('notif.markAll')}</button>} />
       <div className="card overflow-hidden">
         {error ? <ErrorBox message={error} onRetry={reload} /> : loading ? <SkeletonRows /> : !data?.data?.length ? <EmptyState icon={Bell} title={t('notif.empty')} /> : data.data.map((n) => (
-          <div key={n._id} className={cn('flex items-start gap-3 border-b border-line px-4 py-4 last:border-0', !n.read && 'bg-soft/60')}>
+          <div key={n._id} className={cn('flex items-start gap-3 border-b border-line px-4 py-4 last:border-0', !n.read && 'bg-brand-soft/60')}>
             <span className={cn('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full', n.read ? 'bg-line' : 'bg-accent')} />
             <div className="min-w-0 flex-1">
               <p className="font-semibold">{n.title}</p><p className="text-sm text-muted">{n.message}</p>

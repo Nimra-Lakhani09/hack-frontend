@@ -44,7 +44,7 @@ export default function ProviderApply() {
       <div className="card space-y-4 p-6">
         <div className="flex items-center gap-3"><Badge tone={TONE[profile.applicationStatus]}>{profile.applicationStatus}</Badge>
           {profile.applicationStatus === 'approved' && <span className="text-sm text-accent">You are verified and can accept jobs.</span>}</div>
-        {profile.reviewNote && <div className="flex gap-2 rounded-xl bg-soft p-3 text-sm"><ShieldAlert size={18} className="shrink-0 text-brand" /><p><b>Admin note:</b> {profile.reviewNote}</p></div>}
+        {profile.reviewNote && <div className="flex gap-2 rounded-xl bg-brand-soft p-3 text-sm"><ShieldAlert size={18} className="shrink-0 text-brand" /><p><b>Admin note:</b> {profile.reviewNote}</p></div>}
         <dl className="grid gap-3 text-sm sm:grid-cols-2">
           <div><dt className="text-muted">Categories</dt><dd className="font-medium">{profile.categories?.join(', ')}</dd></div>
           <div><dt className="text-muted">Areas</dt><dd className="font-medium">{profile.areas?.join(', ')}</dd></div>
@@ -63,14 +63,14 @@ export default function ProviderApply() {
           <p className="label">{t('prov.cats')}</p>
           <div className="flex flex-wrap gap-2">{(cats.data?.data || []).map((c) => (
             <button type="button" key={c.key} onClick={() => toggle('categories', c.key, picked)}
-              className={cn('rounded-full border px-3.5 py-1.5 text-sm font-medium', picked.includes(c.key) ? 'border-brand bg-soft text-brand' : 'border-line')}>{c.name}</button>))}</div>
+              className={cn('rounded-full border px-3.5 py-1.5 text-sm font-medium', picked.includes(c.key) ? 'border-brand bg-brand-soft text-brand' : 'border-line')}>{c.name}</button>))}</div>
           <input type="hidden" {...register('categories', { validate: (v) => v.length > 0 || 'Choose at least one category' })} />
           {errors.categories && <p className="err">{errors.categories.message}</p>}
         </div>
         <div>
           <p className="label">Areas you serve</p>
           <div className="flex flex-wrap gap-2">{AREAS.map((a) => (
-            <button type="button" key={a} onClick={() => toggle('areas', a, areas)} className={cn('rounded-full border px-3 py-1 text-sm', areas.includes(a) ? 'border-brand bg-soft text-brand' : 'border-line')}>{a}</button>))}</div>
+            <button type="button" key={a} onClick={() => toggle('areas', a, areas)} className={cn('rounded-full border px-3 py-1 text-sm', areas.includes(a) ? 'border-brand bg-brand-soft text-brand' : 'border-line')}>{a}</button>))}</div>
           <input type="hidden" {...register('areas', { validate: (v) => v.length > 0 || 'Choose at least one area' })} />
           {errors.areas && <p className="err">{errors.areas.message}</p>}
         </div>

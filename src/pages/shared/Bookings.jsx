@@ -31,12 +31,12 @@ export default function Bookings() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px]">
-              <thead className="border-b border-line bg-soft/50"><tr>
+              <thead className="border-b border-line bg-brand-soft/50"><tr>
                 <th className="th">Tracking</th><th className="th">Service</th>{showPeople && <th className="th">{user.role === 'admin' ? 'Customer / Provider' : 'Customer'}</th>}
                 <th className="th">{t('common.date')}</th><th className="th">{t('common.amount')}</th><th className="th">{t('common.status')}</th><th className="th" />
               </tr></thead>
               <tbody>{data.data.map((b) => (
-                <tr key={b._id} className="border-b border-line last:border-0 hover:bg-soft/40">
+                <tr key={b._id} className="border-b border-line last:border-0 hover:bg-brand-soft/40">
                   <td className="td font-semibold tabular-nums">{b.trackingNumber}</td>
                   <td className="td">{b.service?.name}</td>
                   {showPeople && <td className="td text-muted">{b.customer?.name}{user.role === 'admin' && <> / {b.provider?.name}</>}</td>}

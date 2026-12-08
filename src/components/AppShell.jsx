@@ -40,7 +40,7 @@ export default function AppShell() {
   }, []);
 
   const link = ({ isActive }) => cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-    isActive ? 'bg-brand text-white dark:text-navy' : 'text-muted hover:bg-soft hover:text-ink');
+    isActive ? 'bg-brand text-white dark:text-navy' : 'text-muted hover:bg-brand-soft hover:text-ink');
 
   const NavList = ({ onClick }) => (
     <nav className="space-y-1">
@@ -94,8 +94,8 @@ export default function AppShell() {
               {menu && (
                 <div className="card absolute end-0 mt-2 w-56 p-2" role="menu">
                   <div className="px-3 py-2"><p className="truncate text-sm font-semibold">{user.name}</p><p className="truncate text-xs text-muted">{user.email} · {user.role}</p></div>
-                  <Link to="/app/settings" onClick={() => setMenu(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-soft"><Settings size={15} />{t('nav.settings')}</Link>
-                  <button onClick={async () => { await logout(); nav('/'); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-soft"><LogOut size={15} />{t('common.logout')}</button>
+                  <Link to="/app/settings" onClick={() => setMenu(false)} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-brand-soft"><Settings size={15} />{t('nav.settings')}</Link>
+                  <button onClick={async () => { await logout(); nav('/'); }} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 hover:bg-brand-soft"><LogOut size={15} />{t('common.logout')}</button>
                 </div>
               )}
             </div>

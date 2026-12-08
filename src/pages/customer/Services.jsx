@@ -1,25 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, Wrench, Sparkles } from 'lucide-react';
-import Swal from 'sweetalert2';
-import withReactContent from 'sweetalert2-react-content';
 import { useApi } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
 import { CATEGORY_EMOJI, pkr } from '../../lib/utils';
 import { EmptyState, ErrorBox, PageHeader, Pagination, Skeleton, Tabs } from '../../components/ui';
 
-const MySwal = withReactContent(Swal);
+import Photo from '../../components/Photo';
+import { serviceImg } from '../../lib/images';
 
-// Service name ke mutabiq specific emoji return karne wala helper
-const getServiceEmoji = (service) => {
-  const title = (service.name || service.title || '').toLowerCase();
-  if (title.includes('ac') || title.includes('cooling')) return '❄️';
-  if (title.includes('tutor') || title.includes('level') || title.includes('teach')) return '📚';
-  if (title.includes('plumb') || title.includes('leak') || title.includes('pipe')) return '🚰';
-  if (title.includes('nurs') || title.includes('health') || title.includes('doctor')) return '🩺';
-  if (title.includes('ups') || title.includes('inverter') || title.includes('electric')) return '⚡';
-  return CATEGORY_EMOJI[service.category] || '🛠️';
-};
 
 export default function Services() {
   const { t } = useApp();
@@ -85,10 +74,8 @@ export default function Services() {
                 className="card group overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-brand/40 shadow-card"
               >
                 {/* Emoji Banner Header */}
-                <div className="relative flex h-40 w-full items-center justify-center bg-gradient-to-br from-emerald-500/15 via-slate-900/60 to-slate-950 border-b border-line">
-                  <span className="text-6xl transition-transform duration-300 group-hover:scale-125 drop-shadow-lg select-none">
-                    {getServiceEmoji(s)}
-                  </span>
+                <div className="relative flex h-48 w-full overflow-hidden items-center justify-center border-b border-line">
+                  <Photo src={serviceImg(s)} alt={s.name || s.title} className="absolute inset-0" />
 
                   <span className="absolute top-3 start-3 inline-flex items-center gap-1.5 rounded-full bg-surface/80 backdrop-blur-md px-3 py-1 text-xs font-semibold shadow-sm border border-line">
                     <span>{CATEGORY_EMOJI[s.category] || '🛠️'}</span>

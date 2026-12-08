@@ -2,8 +2,10 @@ import { Link, useParams } from 'react-router-dom';
 import { BadgeCheck } from 'lucide-react';
 import { useApi } from '../../lib/api';
 import { useApp } from '../../context/AppContext';
-import { CATEGORY_EMOJI, pkr } from '../../lib/utils';
+import { pkr } from '../../lib/utils';
 import { EmptyState, ErrorBox, Skeleton, Stars } from '../../components/ui';
+import Photo from '../../components/Photo';
+import { serviceImg } from '../../lib/images';
 
 export default function ServiceDetails() {
   const { id } = useParams();
@@ -15,9 +17,9 @@ export default function ServiceDetails() {
   return (
     <>
       <Link to="/app/services" className="mb-4 inline-block text-sm text-muted hover:text-ink">{t('common.back')}</Link>
-      <div className="card p-6">
+      <div className="card group overflow-hidden p-6">
+        <Photo src={serviceImg(s)} alt={s.name} className="-mx-6 -mt-6 mb-6 h-48 sm:h-64" />
         <div className="flex flex-wrap items-start gap-4">
-          <span className="text-5xl">{CATEGORY_EMOJI[s.category]}</span>
           <div className="min-w-0 flex-1"><h1 className="font-display text-3xl font-extrabold">{s.name}</h1><p className="mt-2 max-w-2xl text-muted">{s.description}</p></div>
           <div className="text-end"><p className="text-sm text-muted">{t('svc.from')}</p><p className="font-display text-3xl font-extrabold">{pkr(s.basePrice)}</p></div>
         </div>

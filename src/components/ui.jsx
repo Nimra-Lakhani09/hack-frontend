@@ -21,7 +21,7 @@ export function PageHeader({ title, subtitle, action }) {
 }
 
 export function StatCard({ icon: Icon, label, value, hint, tone = 'brand' }) {
-  const tones = { brand: 'bg-soft text-brand', accent: 'bg-accent/10 text-accent', amber: 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300', red: 'bg-red-100 text-red-700 dark:bg-red-400/15 dark:text-red-300' };
+  const tones = { brand: 'bg-brand-soft text-brand', accent: 'bg-accent/10 text-accent', amber: 'bg-amber-100 text-amber-700 dark:bg-amber-400/15 dark:text-amber-300', red: 'bg-red-100 text-red-700 dark:bg-red-400/15 dark:text-red-300' };
   return (
     <div className="card p-5">
       <div className="flex items-center justify-between">
@@ -39,14 +39,14 @@ export const StatusBadge = ({ status }) => {
   return <span className={cn('inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold', m.tone)}>{m.label}</span>;
 };
 
-export const Badge = ({ children, tone = 'bg-soft text-brand' }) => (
+export const Badge = ({ children, tone = 'bg-brand-soft text-brand' }) => (
   <span className={cn('inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold', tone)}>{children}</span>
 );
 
 export function EmptyState({ title, text, action, icon: Icon = Inbox }) {
   return (
     <div className="flex flex-col items-center justify-center px-6 py-14 text-center">
-      <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-soft text-brand"><Icon size={26} /></span>
+      <span className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-brand-soft text-brand"><Icon size={26} /></span>
       <p className="font-display text-lg font-bold">{title}</p>
       {text && <p className="mt-1 max-w-sm text-sm text-muted">{text}</p>}
       {action && <div className="mt-4">{action}</div>}
@@ -103,7 +103,7 @@ export const Tabs = ({ items, value, onChange }) => (
   <div className="flex flex-wrap gap-2">
     {items.map((i) => (
       <button key={i.value} onClick={() => onChange(i.value)}
-        className={cn('rounded-full px-3.5 py-1.5 text-sm font-medium transition', value === i.value ? 'bg-brand text-white dark:text-navy' : 'border border-line bg-surface hover:bg-soft')}>
+        className={cn('rounded-full px-3.5 py-1.5 text-sm font-medium transition', value === i.value ? 'bg-brand text-white dark:text-navy' : 'border border-line bg-surface hover:bg-brand-soft')}>
         {i.label}
       </button>
     ))}

@@ -19,7 +19,7 @@ export default function Transactions() {
       <div className="card overflow-hidden">
         {error ? <ErrorBox message={error} onRetry={reload} /> : loading ? <SkeletonRows rows={6} /> : !data?.data?.length ? <EmptyState icon={ReceiptText} title="No transactions" text="Nothing matches this filter yet." /> : (
           <div className="overflow-x-auto"><table className="w-full min-w-[640px]">
-            <thead className="border-b border-line bg-soft/50"><tr><th className="th">Reference</th><th className="th">Type</th><th className="th">{t('common.date')}</th><th className="th">{t('common.amount')}</th><th className="th">{t('common.status')}</th><th className="th" /></tr></thead>
+            <thead className="border-b border-line bg-brand-soft/50"><tr><th className="th">Reference</th><th className="th">Type</th><th className="th">{t('common.date')}</th><th className="th">{t('common.amount')}</th><th className="th">{t('common.status')}</th><th className="th" /></tr></thead>
             <tbody>{data.data.map((x) => (
               <tr key={x._id} className="border-b border-line last:border-0">
                 <td className="td font-mono text-xs">{x.reference}</td><td className="td capitalize">{x.type.replace('_', ' ')}</td>

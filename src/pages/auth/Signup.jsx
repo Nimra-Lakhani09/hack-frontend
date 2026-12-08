@@ -35,7 +35,7 @@ export default function Signup() {
           <div className="grid grid-cols-3 gap-2">
             {['customer', 'provider', 'admin'].map((r) => (
               <button key={r} type="button" onClick={() => setValue('role', r)}
-                className={cn('rounded-xl border px-3 py-2.5 text-sm font-semibold transition', role === r ? 'border-brand bg-soft text-brand' : 'border-line bg-surface')}>
+                className={cn('rounded-xl border px-3 py-2.5 text-sm font-semibold transition', role === r ? 'border-brand bg-brand-soft text-brand' : 'border-line bg-surface')}>
                 {t(`auth.${r}`)}
               </button>
             ))}

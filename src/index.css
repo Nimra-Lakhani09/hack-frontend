@@ -3,31 +3,42 @@
 @tailwind utilities;
 
 :root {
-  --bg: 245 244 252;
+  --bg: 246 247 245;
   --surface: 255 255 255;
-  --ink: 18 16 48;
-  --muted: 98 94 134;
-  --line: 226 223 242;
-  --brand: 92 62 230;
-  --brand-soft: 237 233 254;
-  --accent: 16 185 129;
-  --navy: 18 16 48;
+  --ink: 14 33 28;
+  --muted: 88 104 98;
+  --line: 222 228 222;
+  --brand: 13 79 62;
+  --brand-soft: 229 240 233;
+  --accent: 142 106 40;
+  --navy: 8 24 20;
+  --sun: 196 160 90;
 }
 
 .dark {
-  --bg: 13 13 22;
-  --surface: 23 22 36;
-  --ink: 243 241 255;
-  --muted: 158 154 194;
-  --line: 44 42 66;
-  --brand: 155 135 255;
-  --brand-soft: 40 36 74;
-  --accent: 52 211 153;
-  --navy: 10 9 20;
+  --bg: 7 18 15;
+  --surface: 13 29 25;
+  --ink: 244 239 226;
+  --muted: 160 176 167;
+  --line: 42 63 54;
+  --brand: 214 181 112;
+  --brand-soft: 31 47 37;
+  --accent: 228 199 138;
+  --navy: 7 18 15;
+  --sun: 214 181 112;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+[dir='rtl'] h1, [dir='rtl'] h2, [dir='rtl'] h3, [dir='rtl'] h4 {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  letter-spacing: 0;
 }
 
 body {
@@ -41,7 +52,7 @@ body {
 
 [dir='rtl'] body,
 [dir='rtl'] {
-  font-family: 'Noto Nastaliq Urdu', Figtree, sans-serif;
+  font-family: 'Noto Nastaliq Urdu', 'Plus Jakarta Sans', sans-serif;
   line-height: 2;
 }
 
@@ -66,7 +77,7 @@ body {
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-line bg-surface/95 shadow-card backdrop-blur-md;
+    @apply rounded-3xl border border-line bg-surface/95 shadow-card backdrop-blur-md;
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
                 border-color 0.25s ease,
                 box-shadow 0.25s ease,
@@ -154,45 +165,53 @@ body {
   }
 }
 
-/* --- SweetAlert2 Custom Dark Glassmorphic Theme --- */
-.swal2-popup.swal2-modal {
-  background: rgba(10, 15, 29, 0.95) !important;
-  backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(31, 41, 55, 0.8) !important;
-  border-radius: 1.25rem !important;
-  color: #f3f4f6 !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(16, 185, 129, 0.15) !important;
+.swal2-popup.swal2-modal { background: rgb(var(--surface)) !important; color: rgb(var(--ink)) !important; border-radius: 1.5rem !important; }
+.swal2-title, .swal2-html-container { color: rgb(var(--ink)) !important; }
+.swal2-confirm.swal2-styled { background: rgb(var(--brand)) !important; color: rgb(var(--surface)) !important; border-radius: 999px !important; }
+.swal2-cancel.swal2-styled { border-radius: 999px !important; }
+
+.card:hover { transform: translateY(-3px); }
+form.card:hover, div.card:has(table):hover, div.card:has(input):hover { transform: none; }
+.btn { border-radius: 999px; }
+.card { border-radius: 1.25rem; }
+.card:hover { border-color: rgb(var(--sun) / .7); box-shadow: 0 24px 48px -24px rgb(var(--sun) / .45); }
+
+
+/* ---------- Animations ---------- */
+.gradient-text {
+  background-image: linear-gradient(90deg, rgb(var(--brand)), rgb(var(--accent)), rgb(var(--sun)), rgb(var(--brand)));
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientMove 6s ease-in-out infinite;
 }
 
-.swal2-title {
-  color: #ffffff !important;
-  font-family: inherit !important;
-  font-weight: 700 !important;
+/* scroll reveal (see Reveal in Landing.jsx) */
+.reveal { opacity: 0; }
+.reveal.in {
+  opacity: 1;
+  animation: revealUp .7s cubic-bezier(.16, 1, .3, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
 }
 
-.swal2-html-container {
-  color: #9ca3af !important;
-  font-family: inherit !important;
+/* shine sweep on primary buttons */
+.btn-primary, .btn-accent {
+  position: relative;
+  overflow: hidden;
 }
-
-.swal2-confirm.swal2-styled {
-  background: linear-gradient(to right, #10b981, #14b8a6) !important;
-  color: #030712 !important;
-  font-weight: 700 !important;
-  border-radius: 0.75rem !important;
-  padding: 0.65rem 1.5rem !important;
-  box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.3) !important;
-  transition: all 0.2s ease !important;
+.btn-primary::after, .btn-accent::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -60%;
+  width: 40%;
+  transform: skewX(-20deg) translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .35), transparent);
 }
-
-.swal2-confirm.swal2-styled:hover {
-  filter: brightness(1.1);
-  transform: translateY(-1px);
-}
-
-.swal2-cancel.swal2-styled {
-  background: #1f2937 !important;
-  color: #f3f4f6 !important;
-  border-radius: 0.75rem !important;
-  padding: 0.65rem 1.5rem !important;
+.btn-primary:hover::after, .btn-accent:hover::after {
+  animation: shine .8s ease;
 }

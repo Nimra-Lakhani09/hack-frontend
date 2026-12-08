@@ -54,7 +54,7 @@ export default function Booking() {
             <div className="grid gap-2 sm:grid-cols-2">
               {providers.map((p) => (
                 <button type="button" key={p._id} onClick={() => setProviderId(p._id)}
-                  className={cn('rounded-xl border p-3 text-start transition', providerId === p._id ? 'border-brand bg-soft' : 'border-line')}>
+                  className={cn('rounded-xl border p-3 text-start transition', providerId === p._id ? 'border-brand bg-brand-soft' : 'border-line')}>
                   <p className="font-semibold">{p.name}</p><p className="text-xs text-muted">★ {p.avgRating?.toFixed?.(1) || '0.0'} · {p.experienceYears} yrs</p>
                 </button>
               ))}
